@@ -1,4 +1,4 @@
-# Hausa Sentiment: TF-IDF Baseline vs AfriBERTa
+# HausaPulse — Hausa Sentiment with AfriBERTa
 
 A Hausa-first experiment on AfriSenti-SemEval's three-way tweet sentiment task. It compares a transparent word n-gram baseline with an African-language pretrained transformer fine-tuned on Hausa labels. The evaluation also audits common English-token markers as a deliberately weak code-switching proxy and exports every model error for manual Hausa review.
 
