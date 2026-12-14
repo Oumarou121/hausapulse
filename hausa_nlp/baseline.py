@@ -10,6 +10,7 @@ from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.pipeline import Pipeline
 
 from .data import load_split
+from .analysis import has_english_marker, summarize_split
 
 
 def main() -> None:
@@ -32,13 +33,19 @@ def main() -> None:
     print(f"train_rows={len(train_x)} dev_rows={len(dev_x)}")
     print(f"accuracy={accuracy_score(dev_y, pred):.4f}")
     print(f"macro_f1={f1_score(dev_y, pred, average='macro'):.4f}")
+    mixed = [i for i, text in enumerate(dev_x) if has_english_marker(text)]
+    pure = [i for i, text in enumerate(dev_x) if not has_english_marker(text)]
+    print(f"english_marker_proxy={summarize_split([dev_y[i] for i in mixed], [pred[i] for i in mixed])}")
+    print(f"no_english_marker={summarize_split([dev_y[i] for i in pure], [pred[i] for i in pure])}")
     print(classification_report(dev_y, pred, zero_division=0))
     out = Path(args.errors)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["text", "gold", "prediction"])
+        writer = csv.DictWriter(handle, fieldnames=["text", "gold", "prediction", "english_marker_proxy"])
         writer.writeheader()
-        writer.writerows({"text": x, "gold": y, "prediction": p} for x, y, p in zip(dev_x, dev_y, pred) if y != p)
+        writer.writerows({"text": x, "gold": y, "prediction": p,
+                          "english_marker_proxy": has_english_marker(x)}
+                         for x, y, p in zip(dev_x, dev_y, pred) if y != p)
     print(f"errors_csv={out}")
 
 
