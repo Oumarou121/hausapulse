@@ -29,7 +29,13 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-transformer.txt
 uv run --python .venv\Scripts\python.exe python -m hausa_nlp.finetune --train data/train.tsv --dev data/dev.tsv --epochs 2 --batch-size 4
 ```
 
-The default checkpoint is `castorini/afriberta_base`. A full development run saves weights, exact metrics, class-level scores, the marker-based error slices, and misclassified examples in `artifacts/afriberta-hausa/`. The subgroup is a heuristic: it checks a small list of English function words, so it is a diagnostic prompt for human review, not an automatic language label.
+The default checkpoint is `castorini/afriberta_base`. A full development run saves weights, exact metrics, class-level scores, the marker-based error slices, and misclassified examples in `artifacts/afriberta-hausa/`.
+
+To try the saved model on a single Hausa sentence without training again:
+
+```powershell
+uv run --python .venv\Scripts\python.exe python -m hausa_nlp.predict --text "Wannan shiri yana da kyau sosai."
+``` The subgroup is a heuristic: it checks a small list of English function words, so it is a diagnostic prompt for human review, not an automatic language label.
 
 Only compare runs made on the same split and report the device, model, epochs, seed, and package versions. Never publish tweet text in a public artifact without checking the dataset terms and privacy rules.
 
